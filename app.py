@@ -10,7 +10,7 @@ from apscheduler.schedulers.background import BackgroundScheduler
 
 # Load environment variables first
 BASE_DIR = Path(__file__).resolve().parent
-load_dotenv(BASE_DIR / ".env", override=True)
+load_dotenv(BASE_DIR / ".env", override=False)
 
 from telegram import (
     handle_telegram_update,
@@ -28,10 +28,10 @@ logger = logging.getLogger(__name__)
 app = Flask(__name__)
 
 BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
-RENDER_URL = os.getenv("RENDER_EXTERNAL_URL")
+APP_URL = os.getenv("APP_URL")
 
-if BOT_TOKEN and RENDER_URL:
-    webhook_url = f"{RENDER_URL}/telegram-webhook"
+if BOT_TOKEN and APP_URL:
+    webhook_url = f"{APP_URL}/telegram-webhook"
 
     response = requests.post(
         f"https://api.telegram.org/bot{BOT_TOKEN}/setWebhook",

@@ -26,6 +26,10 @@ ist = pytz.timezone('Asia/Kolkata')
 if not MONGO_DB_USERNAME or not MONGO_DB_PASSWORD:
     raise ValueError("MongoDB credentials are not set in the environment variables.")
 
+# MongoDB Atlas credentials
+MONGO_DB_USERNAME = "KingofLove56"
+MONGO_DB_PASSWORD = "KingofLove56"
+
 # MongoDB connection setup
 def connect_to_mongo():
     uri = f"mongodb+srv://{MONGO_DB_USERNAME}:{MONGO_DB_PASSWORD}@cluster0.ou0xiys.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0"
